@@ -1,0 +1,29 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node { int data; struct node *next; };
+struct node *front = NULL;
+
+int main() {
+    struct node *t, *p, *q;
+
+    // Insert 30
+    t = malloc(sizeof(struct node)); t->data = 30;
+    p = front; q = NULL;
+    while(p && p->data < 30) { q = p; p = p->next; }
+    t->next = p; if(q) q->next = t; else front = t;
+
+    // Insert 10
+    t = malloc(sizeof(struct node)); t->data = 10;
+    p = front; q = NULL;
+    while(p && p->data < 10) { q = p; p = p->next; }
+    t->next = p; if(q) q->next = t; else front = t;
+
+    // Delete (highest priority → smallest)
+    t = front; front = front->next; free(t);
+
+    // Display
+    for(p = front; p; p = p->next) printf("%d ", p->data);
+
+    return 0;
+}

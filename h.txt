@@ -1,0 +1,40 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node {
+    int data;
+    struct node *next;
+};
+
+int main() {
+    struct node *head = NULL, *t, *newNode;
+
+    // ---- Insert 10 ----
+    newNode = (struct node*)malloc(sizeof(struct node));
+    newNode->data = 10;
+    if(head == NULL) {
+        head = newNode;
+        newNode->next = head;
+    }
+
+    // ---- Insert 20 ----
+    newNode = (struct node*)malloc(sizeof(struct node));
+    newNode->data = 20;
+
+    t = head;
+    while(t->next != head)     // reach last node
+        t = t->next;
+
+    t->next = newNode;
+    newNode->next = head;
+
+    // ---- Display Circular List ----
+    printf("Circular List: ");
+    t = head;
+    do {
+        printf("%d ", t->data);
+        t = t->next;
+    } while(t != head);
+
+    return 0;
+}

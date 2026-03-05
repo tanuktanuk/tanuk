@@ -1,0 +1,36 @@
+#include <stdio.h>
+
+int main() {
+    int a[10][10], rows, cols, i, j;
+    int zeroCount = 0, total;
+
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &rows, &cols);
+
+    total = rows * cols;
+
+    printf("Enter matrix elements:\n");
+    for(i = 0; i < rows; i++) {
+        for(j = 0; j < cols; j++) {
+            scanf("%d", &a[i][j]);
+            if(a[i][j] == 0)
+                zeroCount++;
+        }
+    }
+
+    // Display matrix
+    printf("\nMatrix:\n");
+    for(i = 0; i < rows; i++) {
+        for(j = 0; j < cols; j++)
+            printf("%d ", a[i][j]);
+        printf("\n");
+    }
+
+    // Check sparse condition
+    if(zeroCount > total / 2)
+        printf("\nIt is a Sparse Matrix.\n");
+    else
+        printf("\nIt is NOT a Sparse Matrix.\n");
+
+    return 0;
+}

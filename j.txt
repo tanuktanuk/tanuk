@@ -1,0 +1,38 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node {
+    int data;
+    struct node *next;
+};
+
+int main() {
+    struct node *front = NULL, *rear = NULL, *temp;
+
+    // --- Enqueue 10 ---
+    temp = (struct node*)malloc(sizeof(struct node));
+    temp->data = 10;
+    temp->next = NULL;
+    front = rear = temp;
+
+    // --- Enqueue 20 ---
+    temp = (struct node*)malloc(sizeof(struct node));
+    temp->data = 20;
+    temp->next = NULL;
+    rear->next = temp;
+    rear = temp;
+
+    // --- Dequeue ---
+    temp = front;
+    front = front->next;
+    free(temp);
+
+    // --- Display Queue ---
+    temp = front;
+    while(temp != NULL) {
+        printf("%d ", temp->data);
+        temp = temp->next;
+    }
+
+    return 0;
+}

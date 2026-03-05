@@ -1,0 +1,68 @@
+#include <stdio.h>
+
+#define MAX 100
+
+int main() {
+    int arr[MAX], n, i, pos, value;
+
+    // --- Constructing the Linear Array ---
+    printf("Enter number of elements in array: ");
+    scanf("%d", &n);
+
+    printf("Enter %d elements:\n", n);
+    for(i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    // --- Displaying the Array ---
+    printf("\nArray elements: ");
+    for(i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    // --- Insertion Operation ---
+    printf("\n\nEnter position to insert (0 to %d): ", n);
+    scanf("%d", &pos);
+
+    printf("Enter value to insert: ");
+    scanf("%d", &value);
+
+    // shifting elements
+    for(i = n; i > pos; i--) {
+        arr[i] = arr[i - 1];
+    }
+    arr[pos] = value;
+    n++;
+
+    printf("Array after insertion: ");
+    for(i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    // --- Deletion Operation ---
+    printf("\n\nEnter position to delete (0 to %d): ", n - 1);
+    scanf("%d", &pos);
+
+    // shifting elements
+    for(i = pos; i < n - 1; i++) {
+        arr[i] = arr[i + 1];
+    }
+    n--;
+
+    printf("Array after deletion: ");
+    for(i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    // --- Accessing an Element ---
+    printf("\n\nEnter index to access value: ");
+    scanf("%d", &pos);
+
+    if(pos >= 0 && pos < n)
+        printf("Element at index %d = %d\n", pos, arr[pos]);
+    else
+        printf("Invalid index!\n");
+
+    return 0;
+}
+
